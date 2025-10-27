@@ -12,16 +12,33 @@ function App() {
     console.log(data);
   };
 
-  useEffect(() => {
-    getProducts(query);
-  }, [query])
+  const debounce = (func, delay) => {
+    let timeoutId;
+    return (...args) => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => func(...args), delay);
+    };
+  };
+
+  const handleSearch = useCallback(
+    debounce((query) => {
+      console.log(`Fetching results for ${query}`);
+      getProducts(query);
+    }, 300),
+    []
+  );
+
+  const handleChange = (e) => {
+    setQuery(e.target.value);
+    handleSearch(e.target.value);
+  };
 
   return (
     <div className='container'>
       <h1>Autocomplete</h1>
       <input
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => handleChange(e)}
         type="text"
         placeholder='Cerca prodotti...'
       />
