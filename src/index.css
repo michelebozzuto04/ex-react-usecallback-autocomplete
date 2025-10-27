@@ -31,3 +31,28 @@ input {
 .suggestionItem {
   padding: 15px;
 }
+
+.suggestionItem:hover {
+  background-color: aliceblue;
+  cursor: pointer;
+}
+
+.productContainer {
+  margin-top: 20px;
+  padding: 20px;
+  -webkit-box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, 0.2);
+
+  .backButton {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .backButton:hover {
+    cursor: pointer;
+    background-color: aliceblue;
+  }
+}
